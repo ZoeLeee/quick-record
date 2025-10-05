@@ -1,33 +1,49 @@
-This is a [Plasmo extension](https://docs.plasmo.com/) project bootstrapped with [`plasmo init`](https://www.npmjs.com/package/plasmo).
+# 屏幕录制插件
 
-## Getting Started
+一个基于Plasmo框架开发的Chrome浏览器屏幕录制插件。
 
-First, run the development server:
+## 功能特性
+
+- 🎥 **一键录制**: 在popup界面点击按钮即可开始录制当前标签页
+- ⏱️ **实时计时**: 录制过程中显示实时录制时长
+- 🛠️ **录制工具栏**: 录制时在页面上显示浮动工具栏，可随时停止录制
+- 📹 **多格式支持**: 自动检测并支持WebM和MP4格式
+- 💾 **自动下载**: 录制完成后自动下载视频文件
+
+## 安装使用
+
+1. 克隆项目到本地
+2. 安装依赖：`pnpm install`
+3. 构建插件：`pnpm build`
+4. 在Chrome浏览器中加载 `build/chrome-mv3-dev` 文件夹作为扩展程序
+5. 点击插件图标，点击"开始录制"按钮即可录制当前标签页
+
+## 开发
 
 ```bash
+# 安装依赖
+pnpm install
+
+# 开发模式
 pnpm dev
-# or
-npm run dev
-```
 
-Open your browser and load the appropriate development build. For example, if you are developing for the chrome browser, using manifest v3, use: `build/chrome-mv3-dev`.
-
-You can start editing the popup by modifying `popup.tsx`. It should auto-update as you make changes. To add an options page, simply add a `options.tsx` file to the root of the project, with a react component default exported. Likewise to add a content page, add a `content.ts` file to the root of the project, importing some module and do some logic, then reload the extension on your browser.
-
-For further guidance, [visit our Documentation](https://docs.plasmo.com/)
-
-## Making production build
-
-Run the following:
-
-```bash
+# 构建
 pnpm build
-# or
-npm run build
+
+# 打包
+pnpm package
 ```
 
-This should create a production bundle for your extension, ready to be zipped and published to the stores.
+## 技术栈
 
-## Submit to the webstores
+- Plasmo - 浏览器扩展开发框架
+- React - UI组件库
+- TypeScript - 类型安全
+- Chrome Extension APIs - 浏览器扩展API
 
-The easiest way to deploy your Plasmo extension is to use the built-in [bpp](https://bpp.browser.market) GitHub action. Prior to using this action however, make sure to build your extension and upload the first version to the store to establish the basic credentials. Then, simply follow [this setup instruction](https://docs.plasmo.com/framework/workflows/submit) and you should be on your way for automated submission!
+## 注意事项
+
+- 需要用户授权屏幕录制权限
+- 录制的是当前活动标签页的内容
+- 支持音频录制
+- 录制文件会自动下载到浏览器默认下载目录
